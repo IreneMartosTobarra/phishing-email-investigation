@@ -53,12 +53,19 @@ No se ha abierto ni ejecutado el enlace. El dominio `.example` está reservado p
 
 ## 6. Indicadores de compromiso (IOC)
 
-| Indicador | Valor | Observación |
-|---|---|---|
-| Remitente | security@micros0ft-account.example | Dominio sospechoso |
-| Dominio | micros0ft-account.example | Suplantación visual |
-| URL | https://micros0ft-account.example/verify | Enlace de verificación simulado |
-| Asunto | [URGENTE] Verifica tu cuenta | Presión temporal |
+Se han identificado los siguientes indicadores dentro del correo simulado:
+
+- **Remitente:** `security@micros0ft-account.example`
+  - Dirección sospechosa que utiliza un dominio similar al de Microsoft.
+
+- **Dominio:** `micros0ft-account.example`
+  - Presenta una sustitución visual de caracteres para imitar la marca Microsoft.
+
+- **URL:** `https://micros0ft-account.example/verify`
+  - Enlace de verificación ficticio que podría utilizarse para intentar obtener credenciales.
+
+- **Asunto:** `[URGENTE] Verifica tu cuenta para evitar el bloqueo`
+  - Utiliza presión temporal y amenazas para inducir una acción inmediata.
 
 ## 7. Evaluación inicial
 

@@ -1,0 +1,79 @@
+# Análisis técnico del correo sospechoso
+
+## 1. Resumen de la investigación
+
+Se ha analizado un correo electrónico simulado que suplanta la identidad de Microsoft 365 y solicita al destinatario verificar sus credenciales bajo la amenaza de un posible bloqueo de cuenta.
+
+El análisis inicial identifica diferentes características compatibles con una campaña de phishing, principalmente la suplantación de marca, el uso de urgencia y la presencia de un dominio sospechoso.
+
+## 2. Análisis del remitente
+
+**Remitente:** security@micros0ft-account.example
+
+Se observa una anomalía en el dominio:
+
+- Se utiliza el número cero (0) en lugar de la letra «o» de Microsoft.
+- El dominio no pertenece al dominio oficial de Microsoft.
+- La dirección intenta generar confianza mediante el uso del nombre de la marca.
+
+Este comportamiento es compatible con una técnica de suplantación de identidad mediante dominios similares (typosquatting).
+
+## 3. Análisis del asunto
+
+**Asunto:** [URGENTE] Verifica tu cuenta para evitar el bloqueo
+
+El asunto utiliza un lenguaje alarmista para provocar una respuesta rápida por parte del destinatario.
+
+La amenaza de suspensión de la cuenta es una técnica habitual de ingeniería social que busca reducir el tiempo dedicado a comprobar la legitimidad del mensaje.
+
+## 4. Análisis del contenido
+
+El mensaje presenta las siguientes características:
+
+- Afirma haber detectado actividad inusual.
+- Solicita verificar las credenciales inmediatamente.
+- Establece un plazo de 24 horas.
+- Amenaza con bloquear la cuenta si no se realiza la acción solicitada.
+
+Estas características son indicios de manipulación psicológica y presión temporal.
+
+## 5. Análisis del enlace
+
+**URL identificada:**
+
+https://micros0ft-account.example/verify
+
+Observaciones:
+
+- El dominio contiene una sustitución visual de caracteres.
+- No coincide con un dominio oficial de Microsoft.
+- La ruta `/verify` sugiere un posible proceso de recopilación de credenciales.
+
+No se ha abierto ni ejecutado el enlace. El dominio `.example` está reservado para documentación y pruebas, por lo que este caso no contiene una infraestructura maliciosa real.
+
+## 6. Indicadores de compromiso (IOC)
+
+| Indicador | Valor | Observación |
+|---|---|---|
+| Remitente | security@micros0ft-account.example | Dominio sospechoso |
+| Dominio | micros0ft-account.example | Suplantación visual |
+| URL | https://micros0ft-account.example/verify | Enlace de verificación simulado |
+| Asunto | [URGENTE] Verifica tu cuenta | Presión temporal |
+
+## 7. Evaluación inicial
+
+**Clasificación:** Phishing simulado.
+
+**Nivel de riesgo:** Alto (estimación basada en el contenido del mensaje).
+
+La combinación de suplantación de marca, solicitud de credenciales y presión temporal representa un riesgo elevado para la seguridad de las cuentas corporativas.
+
+Esta clasificación corresponde al escenario simulado y no constituye una confirmación de actividad maliciosa real.
+
+## 8. Conclusión
+
+El correo presenta múltiples indicadores compatibles con una técnica de phishing orientada al robo de credenciales.
+
+Desde una perspectiva SOC, se recomienda bloquear el remitente y los indicadores asociados en el entorno de pruebas, buscar mensajes similares y comunicar el incidente al equipo de seguridad.
+
+No se debe interactuar con el enlace ni introducir credenciales.

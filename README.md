@@ -2,7 +2,7 @@
 
 **Investigación de seguridad de un correo electrónico sospechoso desde la perspectiva de un analista SOC.**
 
-Este proyecto reproduce un escenario educativo de phishing para practicar el análisis de correos electrónicos, la identificación de indicadores sospechosos y la documentación de incidentes de seguridad.
+Este proyecto reproduce un escenario educativo de phishing para practicar el análisis de correos electrónicos,la identificación de indicadores sospechosos y la documentación de incidentes de seguridad.
 
 ## 1. Descripción del proyecto
 

@@ -2,21 +2,21 @@
 
 ## 1. Resumen de la investigación
 
-Se ha analizado un correo electrónico simulado que suplanta la identidad de Microsoft 365 y solicita al destinatario verificar sus credenciales bajo la amenaza de un posible bloqueo de cuenta.
+Se ha analizado un correo electrónico simulado que suplanta visualmente la identidad de Microsoft 365 y solicita al destinatario verificar sus credenciales bajo la amenaza de un posible bloqueo de cuenta.
 
-El análisis inicial identifica diferentes características compatibles con una campaña de phishing, principalmente la suplantación de marca, el uso de urgencia y la presencia de un dominio sospechoso.
+El análisis identifica características compatibles con una campaña de phishing, como la suplantación visual de marca, el uso de urgencia y la presencia de un enlace sospechoso.
 
 ## 2. Análisis del remitente
 
 **Remitente:** security@micros0ft-account.example
 
-Se observa una anomalía en el dominio:
+Se observan las siguientes anomalías:
 
-- Se utiliza el número cero (0) en lugar de la letra «o» de Microsoft.
-- El dominio no pertenece al dominio oficial de Microsoft.
-- La dirección intenta generar confianza mediante el uso del nombre de la marca.
+- El dominio utiliza el número cero (0) en lugar de la letra «o» de Microsoft.
+- El dominio no corresponde a un dominio oficial de Microsoft.
+- El nombre del remitente intenta generar confianza utilizando la marca Microsoft.
 
-Este comportamiento es compatible con una técnica de suplantación de identidad mediante dominios similares (typosquatting).
+El dominio simulado reproduce un patrón visual compatible con una técnica de typosquatting.
 
 ## 3. Análisis del asunto
 
@@ -24,7 +24,7 @@ Este comportamiento es compatible con una técnica de suplantación de identidad
 
 El asunto utiliza un lenguaje alarmista para provocar una respuesta rápida por parte del destinatario.
 
-La amenaza de suspensión de la cuenta es una técnica habitual de ingeniería social que busca reducir el tiempo dedicado a comprobar la legitimidad del mensaje.
+La amenaza de suspensión de la cuenta es una técnica de ingeniería social que busca reducir el tiempo dedicado a comprobar la legitimidad del mensaje.
 
 ## 4. Análisis del contenido
 
@@ -51,36 +51,46 @@ Observaciones:
 
 No se ha abierto ni ejecutado el enlace. El dominio `.example` está reservado para documentación y pruebas, por lo que este caso no contiene una infraestructura maliciosa real.
 
-## 6. Indicadores de compromiso (IOC)
+## 6. Indicadores identificados
 
-Se han identificado los siguientes indicadores dentro del correo simulado:
+Dentro del correo simulado se identifican los siguientes elementos:
 
 - **Remitente:** `security@micros0ft-account.example`
-  - Dirección sospechosa que utiliza un dominio similar al de Microsoft.
-
 - **Dominio:** `micros0ft-account.example`
-  - Presenta una sustitución visual de caracteres para imitar la marca Microsoft.
-
 - **URL:** `https://micros0ft-account.example/verify`
-  - Enlace de verificación ficticio que podría utilizarse para intentar obtener credenciales.
 
-- **Asunto:** `[URGENTE] Verifica tu cuenta para evitar el bloqueo`
-  - Utiliza presión temporal y amenazas para inducir una acción inmediata.
+También se identifica el asunto `[URGENTE] Verifica tu cuenta para evitar el bloqueo` como indicador contextual que puede ayudar a localizar mensajes similares.
+
+Estos elementos pertenecen exclusivamente al escenario simulado y no representan indicadores de una campaña real.
 
 ## 7. Evaluación inicial
 
 **Clasificación:** Phishing simulado.
 
-**Nivel de riesgo:** Alto (estimación basada en el contenido del mensaje).
+**Nivel de riesgo estimado:** Alto.
 
-La combinación de suplantación de marca, solicitud de credenciales y presión temporal representa un riesgo elevado para la seguridad de las cuentas corporativas.
+La combinación de suplantación visual de marca, solicitud de credenciales y presión temporal representa un riesgo potencial elevado para la seguridad de las cuentas corporativas.
 
 Esta clasificación corresponde al escenario simulado y no constituye una confirmación de actividad maliciosa real.
 
-## 8. Conclusión
+## 8. Limitaciones del análisis
 
-El correo presenta múltiples indicadores compatibles con una técnica de phishing orientada al robo de credenciales.
+El correo utilizado es una muestra creada con fines educativos.
 
-Desde una perspectiva SOC, se recomienda bloquear el remitente y los indicadores asociados en el entorno de pruebas, buscar mensajes similares y comunicar el incidente al equipo de seguridad.
+No contiene cabeceras SMTP completas, por lo que no ha sido posible comprobar:
+
+- La autenticación SPF.
+- La firma DKIM.
+- La política DMARC.
+- La ruta de recepción del mensaje mediante los campos Received.
+- El origen real del correo.
+
+Tampoco se ha realizado una consulta de reputación sobre infraestructura real, ya que el dominio utilizado está reservado para ejemplos.
+
+## 9. Conclusión
+
+El correo presenta características compatibles con una técnica de phishing orientada al robo de credenciales.
+
+Desde una perspectiva SOC, se recomienda identificar mensajes similares, informar al equipo de seguridad y bloquear los indicadores correspondientes si se detectaran en un entorno real.
 
 No se debe interactuar con el enlace ni introducir credenciales.

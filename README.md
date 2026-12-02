@@ -1,42 +1,67 @@
-# Phishing-email-investigation
-Investigación SOC de un correo electrónico simulado de phishing. Análisis de cabeceras, extracción de indicadores de compromiso (IOC) e informe de incidentes.
-# Investigación de un correo electrónico de phishing
+# Phishing Email Investigation
+
+**Investigación de seguridad de un correo electrónico sospechoso desde la perspectiva de un analista SOC.**
+
+Este proyecto reproduce un escenario educativo de phishing para practicar el análisis de correos electrónicos, la identificación de indicadores sospechosos y la documentación de incidentes de seguridad.
 
 ## 1. Descripción del proyecto
 
-Este proyecto consiste en la investigación de un correo electrónico simulado de phishing desde la perspectiva de una analista SOC (Security Operations Center).
+El laboratorio consiste en investigar un correo electrónico simulado que suplanta visualmente la identidad de Microsoft 365 e intenta generar urgencia para conseguir que el destinatario verifique sus credenciales.
 
-El objetivo es analizar un correo sospechoso, identificar posibles indicadores de compromiso (IOC), evaluar el riesgo y elaborar un informe técnico con las conclusiones de la investigación.
+La investigación sigue un flujo básico de análisis SOC, desde la identificación de características sospechosas hasta la clasificación del incidente y la elaboración de un informe ejecutivo.
 
 ## 2. Objetivos
 
-- Identificar características habituales de los correos de phishing.
-- Analizar las cabeceras de un correo electrónico.
-- Investigar remitentes, dominios y URLs sospechosas.
-- Extraer indicadores de compromiso (IOC).
-- Documentar los hallazgos siguiendo un procedimiento de investigación SOC.
+- Identificar técnicas de ingeniería social.
+- Analizar el remitente, el asunto y el contenido de un correo.
+- Identificar dominios y URLs sospechosos en una muestra simulada.
+- Interpretar resultados de autenticación SPF, DKIM y DMARC.
+- Identificar indicadores técnicos y contextuales.
+- Relacionar las técnicas observadas con MITRE ATT&CK.
+- Documentar hallazgos y proponer medidas de respuesta.
 
-## 3. Herramientas
+## 3. Herramientas y tecnologías
 
-- Google Admin Toolbox.
-- VirusTotal.
-- URLhaus.
-- CyberChef.
+- **GitHub:** documentación y organización del laboratorio.
+- **Markdown:** elaboración de informes técnicos.
+- **MITRE ATT&CK:** referencia para clasificar técnicas de ataque.
+- **Análisis de cabeceras:** práctica de interpretación de SPF, DKIM, DMARC y Received.
 
 ## 4. Metodología
 
-La investigación se realizará mediante un caso simulado y controlado. Se analizarán las evidencias disponibles sin interactuar con enlaces maliciosos ni utilizar información personal real.
+La investigación se desarrolla mediante una muestra de correo creada artificialmente.
 
-## 5. Resultados esperados
+Las fases del laboratorio son:
 
-Al finalizar el proyecto se dispondrá de:
+1. Identificación del correo sospechoso.
+2. Análisis del remitente, asunto, contenido y enlace.
+3. Revisión de cabeceras simuladas.
+4. Interpretación de resultados de autenticación.
+5. Identificación de indicadores sospechosos.
+6. Clasificación del escenario mediante MITRE ATT&CK.
+7. Elaboración de recomendaciones y del informe ejecutivo.
 
-- Análisis técnico del correo.
-- Identificación de indicadores de compromiso.
-- Evaluación del nivel de riesgo.
-- Informe final de investigación SOC.
+## 5. Estructura del proyecto
 
-## 6. Idiomas
+- `samples/`: contiene el correo simulado y los documentos de análisis.
+- `evidences/`: documenta las evidencias utilizadas en el laboratorio.
+- `reports/`: contiene el informe ejecutivo de la investigación.
 
-- Español (versión principal).
-- Inglés (versión traducida).
+## 6. Resultados
+
+El laboratorio incluye:
+
+- Análisis técnico del correo sospechoso.
+- Revisión de cabeceras SMTP simuladas.
+- Interpretación de resultados SPF, DKIM y DMARC.
+- Identificación de indicadores técnicos y contextuales.
+- Clasificación del escenario con referencias MITRE ATT&CK.
+- Informe ejecutivo y recomendaciones de respuesta.
+
+## 7. Limitaciones
+
+Este proyecto utiliza exclusivamente datos ficticios con fines educativos.
+
+No se ha investigado una campaña real, no se ha interactuado con infraestructura maliciosa y no se han realizado consultas de reputación sobre dominios o URLs reales.
+
+Los resultados de autenticación y las cabeceras han sido generados artificialmente y no representan verificaciones realizadas por un servidor de correo.

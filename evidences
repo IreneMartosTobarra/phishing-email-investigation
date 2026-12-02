@@ -1,0 +1,47 @@
+# Evidencias de la investigación
+
+## 1. Descripción
+
+Esta carpeta documenta las evidencias utilizadas durante la investigación del correo sospechoso.
+
+El laboratorio utiliza exclusivamente datos ficticios creados con fines educativos. No se han utilizado correos reales ni infraestructura maliciosa.
+
+## 2. Evidencias disponibles
+
+### E01 - Correo sospechoso
+
+**Archivo:** `samples/correo_sospechoso.eml`
+
+Contiene el mensaje simulado utilizado como punto de partida de la investigación.
+
+Permite identificar el remitente, el asunto, el contenido y el enlace incluido en el correo.
+
+### E02 - Cabeceras del correo
+
+**Archivo:** `samples/analysis/cabeceras_correo.txt`
+
+Contiene cabeceras SMTP simuladas para practicar la revisión de SPF, DKIM, DMARC y Received.
+
+### E03 - Análisis del correo
+
+**Archivo:** `samples/analysis/analisis_correo.md`
+
+Documenta los principales indicadores y las características sospechosas identificadas en el mensaje.
+
+### E04 - Análisis de autenticación
+
+**Archivo:** `samples/analysis/analisis_cabeceras.md`
+
+Describe los resultados ficticios de autenticación y las limitaciones de las cabeceras utilizadas.
+
+### E05 - Clasificación del incidente
+
+**Archivo:** `samples/analysis/clasificacion_incidente.md`
+
+Incluye la clasificación del escenario, las técnicas MITRE ATT&CK relacionadas y las acciones recomendadas.
+
+## 3. Limitaciones
+
+Todas las evidencias han sido generadas artificialmente.
+
+Los resultados no proceden de una investigación sobre una campaña real y no deben utilizarse como indicadores de compromiso reales.
